@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏔️ Elbrus — Service Directory</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f1117;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: #f8fafc;
+    }
+    .subtitle {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 2rem;
+    }
+    .section {
+      margin-bottom: 2.5rem;
+    }
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #1e293b;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.75rem;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+    .card:hover {
+      background: #273549;
+      border-color: #4f7ec4;
+      transform: translateY(-1px);
+    }
+    .icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      width: 2.2rem;
+      text-align: center;
+    }
+    .info { flex: 1; min-width: 0; }
+    .name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .desc {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 0.15rem;
+    }
+    .port {
+      font-size: 0.68rem;
+      color: #334155;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      font-family: monospace;
+      flex-shrink: 0;
+    }
+    .badge {
+      font-size: 0.6rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 3px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .badge-green { background: #14532d; color: #86efac; }
+    .badge-blue  { background: #1e3a5f; color: #93c5fd; }
+    .badge-purple{ background: #2e1065; color: #c4b5fd; }
+    .badge-orange{ background: #431407; color: #fdba74; }
+    .search {
+      width: 100%;
+      max-width: 400px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+      outline: none;
+    }
+    .search:focus { border-color: #4f7ec4; }
+    .card.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+<h1>🏔️ Service Directory</h1>
+<p class="subtitle">N100 Homelab · 192.168.0.100 · Last updated 2026-03-22</p>
+
+<input class="search" type="text" placeholder="🔍 Search services..." oninput="filterCards(this.value)">
+
+<!-- DASHBOARDS & MONITORING -->
+<div class="section">
+  <div class="section-title">📊 Dashboards & Monitoring</div>
+  <div class="grid">
+    <a class="card" href="http://192.168.0.100:18789" target="_blank">
+      <span class="icon">🏔️</span>
+      <div class="info"><div class="name">OpenClaw Gateway</div><div class="desc">AI agent gateway control UI</div></div>
+      <span class="port">:18789</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8090" target="_blank">
+      <span class="icon">🦀</span>
+      <div class="info"><div class="name">OpenClaw Dashboard (mudrii)</div><div class="desc">Sessions, crons, memory — Go-based</div></div>
+      <span class="port">:8090</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:3847" target="_blank">
+      <span class="icon">🎛️</span>
+      <div class="info"><div class="name">OpenClaw Dashboard (tugcan)</div><div class="desc">Cost tracking, live feed, memory viewer</div></div>
+      <span class="port">:3847</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:9000" target="_blank">
+      <span class="icon">🐳</span>
+      <div class="info"><div class="name">Portainer</div><div class="desc">Docker container management</div></div>
+      <span class="port">:9000</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:3000" target="_blank">
+      <span class="icon">📈</span>
+      <div class="info"><div class="name">Grafana</div><div class="desc">Metrics dashboards (Garmin, system)</div></div>
+      <span class="port">:3000</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8091" target="_blank">
+      <span class="icon">🏋️</span>
+      <div class="info"><div class="name">Fitness Tracker</div><div class="desc">Garmin & sports dashboard</div></div>
+      <span class="port">:8091</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8092" target="_blank">
+      <span class="icon">☕</span>
+      <div class="info"><div class="name">Coffee Dashboard</div><div class="desc">Pour-over brew logger, flow curve visualizer & AI suggestions</div></div>
+      <span class="port">:8092</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:3033" target="_blank">
+      <span class="icon">🍅</span>
+      <div class="info"><div class="name">Sesh (Pomodoro)</div><div class="desc">Focus timer with Google Calendar sync</div></div>
+      <span class="port">:3033</span>
+    </a>
+  </div>
+</div>
+
+<!-- MEDIA -->
+<div class="section">
+  <div class="section-title">🎬 Media</div>
+  <div class="grid">
+    <a class="card" href="http://192.168.0.100:8920" target="_blank">
+      <span class="icon">🎞️</span>
+      <div class="info"><div class="name">Jellyfin</div><div class="desc">Media server — movies, TV, music</div></div>
+      <span class="port">:8920</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:2283" target="_blank">
+      <span class="icon">📷</span>
+      <div class="info"><div class="name">Immich</div><div class="desc">Photo library & backup</div></div>
+      <span class="port">:2283</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:2342" target="_blank">
+      <span class="icon">🌅</span>
+      <div class="info"><div class="name">PhotoPrism</div><div class="desc">AI-powered photo management</div></div>
+      <span class="port">:2342</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:13378" target="_blank">
+      <span class="icon">📚</span>
+      <div class="info"><div class="name">Audiobookshelf</div><div class="desc">Audiobook & podcast server</div></div>
+      <span class="port">:13378</span>
+    </a>
+  </div>
+</div>
+
+<!-- READING & NOTES -->
+<div class="section">
+  <div class="section-title">📖 Reading & Notes</div>
+  <div class="grid">
+    <a class="card" href="http://192.168.0.100:8080" target="_blank">
+      <span class="icon">📰</span>
+      <div class="info"><div class="name">FreshRSS</div><div class="desc">RSS reader — all feeds</div></div>
+      <span class="port">:8080</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8083" target="_blank">
+      <span class="icon">📗</span>
+      <div class="info"><div class="name">Calibre Web</div><div class="desc">Ebook library</div></div>
+      <span class="port">:8083</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:3242" target="_blank">
+      <span class="icon">🔖</span>
+      <div class="info"><div class="name">Karakeep</div><div class="desc">Bookmark & read-later manager</div></div>
+      <span class="port">:3242</span>
+    </a>
+    <a class="card" href="http://memos.liyifan.us" target="_blank">
+      <span class="icon">📝</span>
+      <div class="info"><div class="name">Memos</div><div class="desc">Quick notes & journal</div></div>
+      <span class="badge badge-blue">cloud</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8023" target="_blank">
+      <span class="icon">📱</span>
+      <div class="info"><div class="name">KOReader Sync</div><div class="desc">E-reader sync server</div></div>
+      <span class="port">:8023</span>
+    </a>
+  </div>
+</div>
+
+<!-- DOWNLOADS -->
+<div class="section">
+  <div class="section-title">⬇️ Downloads & Arr Stack</div>
+  <div class="grid">
+    <a class="card" href="http://192.168.0.100:8085" target="_blank">
+      <span class="icon">🌊</span>
+      <div class="info"><div class="name">qBittorrent</div><div class="desc">Torrent client</div></div>
+      <span class="port">:8085</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8082" target="_blank">
+      <span class="icon">📦</span>
+      <div class="info"><div class="name">SABnzbd</div><div class="desc">Usenet downloader</div></div>
+      <span class="port">:8082</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8989" target="_blank">
+      <span class="icon">📺</span>
+      <div class="info"><div class="name">Sonarr</div><div class="desc">TV series automation</div></div>
+      <span class="port">:8989</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:7878" target="_blank">
+      <span class="icon">🎬</span>
+      <div class="info"><div class="name">Radarr</div><div class="desc">Movie automation</div></div>
+      <span class="port">:7878</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:9696" target="_blank">
+      <span class="icon">🔍</span>
+      <div class="info"><div class="name">Prowlarr</div><div class="desc">Indexer manager</div></div>
+      <span class="port">:9696</span>
+    </a>
+  </div>
+</div>
+
+<!-- SMART HOME -->
+<div class="section">
+  <div class="section-title">🏠 Smart Home</div>
+  <div class="grid">
+    <a class="card" href="http://192.168.0.100:8123" target="_blank">
+      <span class="icon">🏡</span>
+      <div class="info"><div class="name">Home Assistant</div><div class="desc">Smart home hub — Tuya, Xiaomi, Apple Home bridge</div></div>
+      <span class="port">:8123</span>
+    </a>
+  </div>
+</div>
+
+<!-- INFRASTRUCTURE -->
+<div class="section">
+  <div class="section-title">⚙️ Infrastructure</div>
+  <div class="grid">
+    <a class="card" href="http://192.168.0.100:1200" target="_blank">
+      <span class="icon">🔗</span>
+      <div class="info"><div class="name">RSSHub</div><div class="desc">RSS feed generator for anything</div></div>
+      <span class="port">:1200</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8086" target="_blank">
+      <span class="icon">💬</span>
+      <div class="info"><div class="name">WeChat2RSS</div><div class="desc">WeChat public account → RSS</div></div>
+      <span class="port">:8086</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:51821" target="_blank">
+      <span class="icon">🔒</span>
+      <div class="info"><div class="name">WireGuard Easy</div><div class="desc">VPN management UI</div></div>
+      <span class="port">:51821</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:5984" target="_blank">
+      <span class="icon">🗄️</span>
+      <div class="info"><div class="name">CouchDB (Obsidian Sync)</div><div class="desc">LiveSync backend for Obsidian</div></div>
+      <span class="port">:5984</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:7200" target="_blank">
+      <span class="icon">📖</span>
+      <div class="info"><div class="name">KOReader Sync Server</div><div class="desc">Reading progress sync</div></div>
+      <span class="port">:7200</span>
+    </a>
+    <a class="card" href="http://192.168.0.100:8056" target="_blank">
+      <span class="icon">🎧</span>
+      <div class="info"><div class="name">ABS Kosync Bridge</div><div class="desc">Audiobookshelf ↔ KOReader bridge</div></div>
+      <span class="port">:8056</span>
+    </a>
+  </div>
+</div>
+
+<!-- EXTERNAL / CLOUD -->
+<div class="section">
+  <div class="section-title">🌐 External / Cloud Access</div>
+  <div class="grid">
+    <a class="card" href="https://openclaw.liyifan.us" target="_blank">
+      <span class="icon">🏔️</span>
+      <div class="info"><div class="name">OpenClaw (external)</div><div class="desc">Gateway via Cloudflare tunnel</div></div>
+      <span class="badge badge-blue">HTTPS</span>
+    </a>
+    <a class="card" href="https://freshrss.liyifan.us" target="_blank">
+      <span class="icon">📰</span>
+      <div class="info"><div class="name">FreshRSS (external)</div><div class="desc">RSS reader via Cloudflare tunnel</div></div>
+      <span class="badge badge-blue">HTTPS</span>
+    </a>
+    <a class="card" href="https://wechat2rss.liyifan.us" target="_blank">
+      <span class="icon">💬</span>
+      <div class="info"><div class="name">WeChat2RSS (external)</div><div class="desc">Public feed access</div></div>
+      <span class="badge badge-blue">HTTPS</span>
+    </a>
+    <a class="card" href="https://rsshub.liyifan.us" target="_blank">
+      <span class="icon">🔗</span>
+      <div class="info"><div class="name">RSSHub (external)</div><div class="desc">Self-hosted RSS generator</div></div>
+      <span class="badge badge-blue">HTTPS</span>
+    </a>
+  </div>
+</div>
+
+<script>
+function filterCards(query) {
+  const q = query.toLowerCase();
+  document.querySelectorAll('.card').forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.classList.toggle('hidden', q.length > 0 && !text.includes(q));
+  });
+  document.querySelectorAll('.section').forEach(section => {
+    const visible = [...section.querySelectorAll('.card')].some(c => !c.classList.contains('hidden'));
+    section.style.display = (!q || visible) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
